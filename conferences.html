@@ -228,6 +228,39 @@ footer{padding:30px 32px; text-align:center; font-size:12px; color:var(--ink-sof
   .tl-item{grid-template-columns:24px 1fr;}
   .tl-year{display:none;}
 }
+
+/* Conference highlights */
+#conferences{padding-block:clamp(32px,4vw,58px);--event-link:#8ddbd2}
+.light #conferences{--event-link:#05665f}
+#conferences h1{font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin-bottom:30px}
+#conferences h1 span{color:var(--event-link)}
+.event-feature{display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.event-copy{padding:clamp(24px,4vw,52px)}
+.event-kicker{font:500 12px/1.6 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--event-link)}
+.event-copy h2{font-size:clamp(24px,2.7vw,35px);line-height:1.17;margin:13px 0 16px;text-wrap:balance}
+.event-copy p{max-width:62ch;font-size:15px;color:var(--ink-soft);line-height:1.75}
+.event-actions{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:22px}
+.event-actions a,.event-other a{font-size:14px;color:var(--event-link);font-weight:600}
+.event-actions a:hover,.event-other a:hover{text-decoration:underline}
+.event-feature.paris{background:linear-gradient(115deg,#092736,#0b4951);border:none;--event-link:#abeee1}
+.paris h2{color:white}.paris .event-copy p{color:#e2eff0}
+.paris .event-actions a:first-child{background:#ffcb82;color:#142936;padding:10px 17px;border-radius:7px}
+.event-image{display:grid;place-items:center;align-self:stretch;padding:24px;background:radial-gradient(ellipse at center,#7bd5c432,transparent 70%),repeating-radial-gradient(ellipse at 90% 120%,transparent 0 16px,#8addd41a 17px 18px,transparent 19px 25px)}
+.event-image img{width:auto;height:auto;max-width:100%;max-height:302px;box-shadow:0 10px 26px #00162835;border-radius:5px;transition:transform .2s ease}
+.event-image:hover img{transform:scale(1.025)}
+.prism .event-image{background:#e4edff}
+.prism img{max-height:236px}
+.event-other{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.event-other article{border-top:2px solid var(--line);padding:22px 0;display:flex;align-items:center;gap:18px}
+.event-other h3{font-size:20px;line-height:1.3;margin:5px 0}
+.event-other p{color:var(--ink-soft);font-size:14px}
+.event-other img{width:72px;border-radius:6px}
+.toplink[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:7px}
+@media(max-width:760px){
+.event-feature,.event-other{grid-template-columns:minmax(0,1fr)}
+.event-other{gap:0}.event-image{padding:18px}.event-image img{max-height:254px}
+.event-copy{padding:22px}.event-kicker{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -258,7 +291,7 @@ footer{padding:30px 32px; text-align:center; font-size:12px; color:var(--ink-sof
           <a href="research.html#publications">Publications</a>
         </div>
       </div>
-      <div class="navitem"><a href="conferences.html" class="toplink">Conferences &amp; Talks</a></div>
+      <div class="navitem"><a href="conferences.html" aria-current="page" class="toplink">Conferences &amp; Talks</a></div>
       <div class="navitem"><a href="blog.html" class="toplink">Blog</a></div>
       <div class="navitem"><a href="data.html" class="toplink">Data</a></div>
       <div class="navitem"><a href="cv.html" class="toplink">CV &amp; Downloads</a></div>
@@ -272,30 +305,32 @@ footer{padding:30px 32px; text-align:center; font-size:12px; color:var(--ink-sof
   </div>
 </header>
 <!-- ====================== CONFERENCES ====================== -->
-<section class="section" id="conferences" style="border-top:1px solid var(--line);">
-  <div class="eyebrow">Conferences &amp; Talks</div>
-  <h2 class="section-title">Presentations</h2>
-  <div class="exp-item-row" style="padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-    <div class="event-photo"><img src="symp1.png" alt="Symposium on AI in Energy Systems"></div>
-    <div>
-      <h4>Symposium on AI in Energy Systems</h4>
-      <div class="org">IISER Bhopal</div>
-      <p>Attended.</p>
+<section class="section" id="conferences" aria-labelledby="events-title">
+  <h1 id="events-title">Conferences <span>&amp;</span> Talks</h1>
+  <article class="event-feature paris">
+    <div class="event-copy">
+      <div class="event-kicker">Paris, France · <time datetime="2026-12-10">10 December 2026</time></div>
+      <h2>Presenting at WiML during NeurIPS 2026</h2>
+      <p>I attended NeurIPS in Paris and presented our paper, <em>Redesigning Urban Streets for Women’s Safety: A Perception-Driven Optimization Approach</em>, as a poster at the Women in Machine Learning (WiML) Workshop. I also volunteered at WiML.</p>
+      <div class="event-actions">
+        <a href="wiml-paris.webp" target="_blank" rel="noopener">View full poster ↗</a>
+        <a href="https://lnkd.in/p/dM6ycHVU" target="_blank" rel="noopener">Acceptance announcement ↗</a>
+      </div>
     </div>
-  </div>
-  <div class="exp-item">
-    <div>
-      <h4>Graduate Forum @ IndoML 2026</h4>
-      <div class="org">IndoML 2026</div>
-      <p>Selected to participate. <a href="https://lnkd.in/p/dSDnf8x8" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600;">Details →</a></p>
+    <a class="event-image" href="wiml-paris.webp" target="_blank" rel="noopener"><img src="wiml-paris.webp" alt="Open the WiML poster on street design and women’s perceived safety"></a>
+  </article>
+  <article class="event-feature prism">
+    <div class="event-copy">
+      <div class="event-kicker">IISER Bhopal · December 2026</div>
+      <h2>Right Tree, Right Place reaches the PRISM 1.0 Grand Finale</h2>
+      <p>Where could roadside trees cool our streets the most? Charvi Gupta and I used geospatial data to explore that question. Our team was selected for the Grand Finale of PRISM 1.0, IISER Bhopal’s Student Innovation Challenge.</p>
+      <div class="event-actions"><a href="prism-finalist.webp" target="_blank" rel="noopener">View finalist announcement ↗</a></div>
     </div>
-  </div>
-  <div class="exp-item">
-    <div>
-      <h4>Workshop paper accepted as a poster — NeurIPS 2026</h4>
-      <div class="org">Women in Machine Learning (WiML) Workshop, NeurIPS 2026</div>
-      <p><a href="https://lnkd.in/p/dM6ycHVU" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600;">View announcement →</a></p>
-    </div>
+    <a class="event-image" href="prism-finalist.webp" target="_blank" rel="noopener"><img src="prism-finalist.webp" alt="PRISM finalist announcement for Kanchan Kumari Sharma and Charvi Gupta"></a>
+  </article>
+  <div class="event-other">
+    <article><div><div class="event-kicker">Selected to participate</div><h3>Graduate Forum at IndoML 2026</h3><a href="https://lnkd.in/p/dSDnf8x8" target="_blank" rel="noopener">View details ↗</a></div></article>
+    <article><img src="symp1.png" alt="Symposium poster"><div><div class="event-kicker">Attended</div><h3>Symposium on AI in Energy Systems</h3><p>IISER Bhopal</p></div></article>
   </div>
 </section>
 
