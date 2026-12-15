@@ -115,7 +115,14 @@ a.card{cursor:pointer;}
 .card .go{margin-top:auto; padding-top:6px; font-size:13px; font-weight:600; color:var(--accent);}
 
 .highlights-wrap{display:flex; flex-direction:column; gap:20px;}
-.highlights-slider{display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:4px;}
+.highlights-slider{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.highlights-slider .highlight-card:last-child{grid-column:1/-1;}
+.event-art{display:grid;place-items:center;background:var(--bg);border-radius:6px;overflow:hidden;}
+.event-art img{display:block;width:100%;height:clamp(245px,28vw,340px);object-fit:contain;}
+.event-art:hover img{opacity:.92;}
+.highlight-card .highlight-link{margin-top:auto;}
+.highlight-card .highlight-top{gap:6px;flex-wrap:wrap;}
+@media(max-width:760px){.highlights-slider{grid-template-columns:minmax(0,1fr);} .highlights-slider .highlight-card{padding:18px;}}
 .highlight-card{
   flex:0 0 100%; scroll-snap-align:start;
   background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:26px;
@@ -292,13 +299,29 @@ footer{padding:30px 32px; text-align:center; font-size:12px; color:var(--ink-sof
     <div>
       <h2 class="section-title">Recent highlights</h2>
       <p class="section-sub" style="margin-bottom:0;">
-        Recent research activities, presentations, and academic updates.
+        Conference presentations, entrepreneurship and academic news.
       </p>
     </div>
   </div>
 
   <div class="highlights-wrap">
     <div class="highlights-slider" id="highlightsSlider">
+
+      <article class="highlight-card">
+        <div class="highlight-top"><span class="highlight-tag">Workshop · Paris</span><time class="highlight-date" datetime="2026-12-10">10 Dec 2026</time></div>
+        <a class="event-art" href="wiml-paris.webp" target="_blank" rel="noopener"><img src="wiml-paris.webp" alt="Open the full WiML poster on women’s perceptions of street safety" loading="lazy"></a>
+        <h3>Presenting at WiML, NeurIPS 2026</h3>
+        <p>I attended NeurIPS in Paris and presented our workshop paper, <em>Redesigning Urban Streets for Women’s Safety: A Perception-Driven Optimization Approach</em>, as a poster at the Women in Machine Learning (WiML) Workshop.</p>
+        <a class="highlight-link" href="wiml-paris.webp" target="_blank" rel="noopener">View full poster →</a>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-top"><span class="highlight-tag">Entrepreneurship</span><time class="highlight-date" datetime="2026-12">Dec 2026</time></div>
+        <a class="event-art" href="prism-finalist.webp" target="_blank" rel="noopener"><img src="prism-finalist.webp" alt="PRISM 1.0 Grand Finale finalist team Right Tree, Right Place, Kanchan Kumari Sharma and Charvi Gupta" loading="lazy"></a>
+        <h3>Right Tree, Right Place reaches the PRISM 1.0 Grand Finale</h3>
+        <p>Charvi Gupta and I were selected as finalists in IISER Bhopal’s Student Innovation Challenge. Our project uses geospatial data to identify where planting roadside trees could cool the hottest streets.</p>
+        <a class="highlight-link" href="prism-finalist.webp" target="_blank" rel="noopener">View finalist announcement →</a>
+      </article>
 
       <article class="highlight-card">
         <div class="highlight-top">
@@ -308,16 +331,6 @@ footer{padding:30px 32px; text-align:center; font-size:12px; color:var(--ink-sof
         <h3>Selected for the Graduate Forum @ IndoML 2026</h3>
         <p>I've been selected to participate in the Graduate Forum at IndoML 2026, taking place this December.</p>
         <a class="highlight-link" href="https://lnkd.in/p/dSDnf8x8" target="_blank" rel="noopener">View announcement →</a>
-      </article>
-
-      <article class="highlight-card">
-        <div class="highlight-top">
-          <span class="highlight-tag">Research · Poster</span>
-          <span class="highlight-date">2026</span>
-        </div>
-        <h3>Workshop paper accepted as a poster at NeurIPS 2026</h3>
-        <p>My workshop paper has been accepted as a poster at the Women in Machine Learning (WiML) Workshop at NeurIPS 2026.</p>
-        <a class="highlight-link" href="https://lnkd.in/p/dM6ycHVU" target="_blank" rel="noopener">View announcement →</a>
       </article>
 
     </div>
